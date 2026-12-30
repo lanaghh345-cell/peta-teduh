@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f2" />
+    <meta
+      name="description"
+      content="Temukan tempat berteduh, air minum, dan ruang istirahat di sekitar Anda."
+    />
+    <title>Peta Teduh — ruang nyaman di dekatmu</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Peta Teduh, beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M20 4.5c-7.1 0-12.8 5.7-12.8 12.8 0 9.1 12.8 18.2 12.8 18.2s12.8-9.1 12.8-18.2C32.8 10.2 27.1 4.5 20 4.5Z" fill="currentColor" />
+            <path d="M20.4 27.5V17m0 6.3c-3.6 0-6.5-2.9-6.5-6.5 3.6 0 6.5 2.9 6.5 6.5Zm0-3.4c0-3.6 2.9-6.5 6.5-6.5 0 3.6-2.9 6.5-6.5 6.5Z" stroke="#F6F7F2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-name">peta<span>teduh</span></span>
+      </a>
+      <nav class="topnav" aria-label="Navigasi utama">
+        <a class="nav-link active" href="#jelajahi">Jelajahi</a>
+        <a class="nav-link" href="#tentang">Tentang</a>
+      </nav>
+      <button class="contribute-button" id="open-report" type="button">
+        <span aria-hidden="true">＋</span> Tambah lokasi
+      </button>
+    </header>
+
+    <main id="jelajahi">
+      <section class="intro">
+        <div class="intro-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> PANDUAN TEDUH WARGA</div>
+          <h1>Istirahat sejenak,<br />lanjutkan perjalanan.</h1>
+          <p>Temukan tempat berteduh, isi ulang air, dan rehat di sekitarmu. Dibuat bersama, untuk semua.</p>
+        </div>
+        <div class="weather-card" aria-label="Cuaca saat ini">
+          <div class="weather-icon" id="weather-icon" aria-hidden="true">⛅</div>
+          <div><span class="weather-label">CUACA TERKINI · OPEN-METEO</span><strong id="weather-reading">Memuat cuaca…</strong><span class="weather-tip" id="weather-tip">Mengambil data terkini</span></div>
+          <div class="weather-sun" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="search-row" aria-label="Cari lokasi">
+        <form class="search-box" id="search-form" role="search">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+          <label class="visually-hidden" for="location-search">Cari nama tempat atau area</label>
+          <input id="location-search" type="search" placeholder="Cari nama tempat atau area..." autocomplete="off" />
+          <span class="search-shortcut" aria-hidden="true">⌘ K</span>
+        </form>
+        <button class="area-button" id="area-button" type="button" aria-label="Gunakan lokasi saya secara opsional" title="Gunakan lokasi perangkat">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+          <span id="area-name">Bandung, Jawa Barat</span><span class="chevron" aria-hidden="true">⌄</span>
+        </button>
+      </section>
+
+      <section class="content-grid" aria-label="Lokasi teduh di sekitar">
+        <div class="places-panel">
+          <div class="panel-heading">
+            <div>
+              <div class="section-kicker">TEMUKAN DI SEKITARMU</div>
+              <h2>Ruang untuk rehat <span id="result-count">0</span></h2>
+            </div>
+            <button class="sort-button" id="sort-button" type="button" aria-label="Urutkan lokasi">Terdekat <span aria-hidden="true">⌄</span></button>
+          </div>
+          <div class="filters" role="group" aria-label="Filter jenis lokasi">
+            <button class="filter-chip selected" data-filter="all" type="button"><span>✳</span> Semua</button>
+            <button class="filter-chip" data-filter="shade" type="button"><span>♧</span> Tempat teduh</button>
+            <button class="filter-chip" data-filter="water" type="button"><span>◉</span> Air minum</button>
+            <button class="filter-chip" data-filter="rest" type="button"><span>⌂</span> Ruang istirahat</button>
+          </div>
+          <div class="place-list" id="place-list" aria-live="polite"></div>
+          <div class="empty-state hidden" id="empty-state">
+            <span aria-hidden="true">⌕</span>
+            <strong>Belum ada tempat ditemukan</strong>
+            <p id="empty-message">Coba kata kunci lain atau pilih filter yang berbeda.</p>
+          </div>
+          <div class="community-note">
+            <div class="community-icon" aria-hidden="true">♥</div>
+            <p><strong>Dari warga, untuk warga.</strong><br />Bantu tetangga menemukan tempat nyaman dengan berbagi lokasi.</p>
+            <button type="button" id="note-report" aria-label="Bagikan lokasi">→</button>
+          </div>
+        </div>
+
+        <div class="map-panel">
+          <div class="map-topline">
+            <div class="map-status" id="map-status"><span></span> BANDUNG</div>
+            <div class="map-controls">
+              <button class="map-control zoom-control" id="zoom-in" type="button" aria-label="Perbesar peta">+</button>
+              <button class="map-control zoom-control" id="zoom-out" type="button" aria-label="Perkecil peta">−</button>
+              <button class="map-control" id="recenter-button" type="button" aria-label="Pusatkan peta kembali">◎</button>
+            </div>
+          </div>
+          <div class="map-art" id="map-art" role="application" aria-label="Peta interaktif OpenStreetMap di sekitar Bandung">
+            <div class="map-tiles" id="map-tiles" aria-hidden="true"></div>
+            <div id="map-markers" class="map-markers" aria-label="Penanda lokasi"></div>
+            <div class="map-tile-error hidden" id="map-tile-error" role="status">Peta dasar gagal dimuat. Periksa koneksi internet.</div>
+            <div class="map-you hidden" id="map-you"><span></span><b>Lokasimu</b></div>
+            <div class="map-legend"><span><i class="legend-tree">♧</i> Teduh</span><span><i class="legend-water">◉</i> Air</span><span><i class="legend-rest">⌂</i> Rehat</span></div>
+            <div class="map-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · Cuaca <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></div>
+          </div>
+          <div class="map-footer"><span id="points-status"><i></i> Memuat titik dari OpenStreetMap…</span><button id="refresh-data" type="button">Perbarui data <span aria-hidden="true">↻</span></button></div>
+        </div>
+      </section>
+      <section class="bottom-note" id="tentang"><span>🌱</span> Satu titik teduh bisa membuat perjalanan seseorang jauh lebih nyaman. <a href="#jelajahi" id="learn-more">Yuk, ikut berbagi <span aria-hidden="true">→</span></a></section>
+    </main>
+
+    <footer><a class="footer-brand" href="#">peta<span>teduh</span></a><span>Prototipe komunitas <span aria-hidden="true">·</span> 2026</span><a href="#tentang">Tentang proyek ini</a></footer>
+
+    <dialog class="report-dialog" id="report-dialog" aria-labelledby="dialog-title">
+      <form id="report-form" method="dialog">
+        <button class="dialog-close" type="button" id="close-dialog" aria-label="Tutup">×</button>
+        <div class="dialog-icon" aria-hidden="true">✳</div>
+        <div class="section-kicker">BERBAGI KEBAIKAN</div>
+        <h2 id="dialog-title">Tambahkan tempat teduh</h2>
+        <p class="dialog-intro">Bantu orang lain menemukan tempat nyaman di lingkunganmu.</p>
+        <label for="place-name">Nama tempat</label>
+        <input id="place-name" name="name" placeholder="Contoh: Taman kecil Jalan Merdeka" required maxlength="70" />
+        <label for="place-address">Alamat atau patokan</label>
+        <input id="place-address" name="address" placeholder="Contoh: dekat halte, Jalan Merdeka" required maxlength="90" />
+        <label for="place-category">Jenis tempat</label>
+        <select id="place-category" name="category" required>
+          <option value="shade">Tempat teduh</option><option value="water">Air minum</option><option value="rest">Ruang istirahat</option>
+        </select>
+        <label>Titik pada peta</label>
+        <div class="location-picker"><button id="choose-coordinates" type="button">◎ Pilih titik di peta</button><span id="coordinate-status">Belum dipilih</span></div>
+        <input id="place-lat" name="lat" type="hidden" />
+        <input id="place-lon" name="lon" type="hidden" />
+        <label for="place-note">Catatan <span>(opsional)</span></label>
+        <textarea id="place-note" name="note" placeholder="Misalnya: ada bangku dan pohon rindang" rows="2" maxlength="160"></textarea>
+        <button class="submit-report" type="submit">Bagikan lokasi <span aria-hidden="true">→</span></button>
+        <p class="privacy-note">Kontribusi disimpan di perangkat ini, bukan dikirim ke peta umum.</p>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
